@@ -10,6 +10,9 @@ module Jekyll
       # Clean superscripts in author lists
       input = input.gsub(/^.*\bauthor\b *= *\{.*$\n/) { |line| line.gsub(/[*†‡§¶‖&^]/, '') }
 
+      # BibTeX expects a bare DOI, not a resolver URL
+      input = input.gsub(/^(\s*doi\s*=\s*\{)https?:\/\/(?:dx\.)?doi\.org\//, '\\1')
+
       return input
     end
   end
