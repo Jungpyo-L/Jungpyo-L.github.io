@@ -117,6 +117,11 @@
               {% endif %}
             {% endif %}
           {% endfor %}
+          {% if site.lab_url %}
+            <li class="nav-item">
+              <a class="nav-link" href="{{ site.lab_url }}/">Lab <span aria-hidden="true">↗</span></a>
+            </li>
+          {% endif %}
           {% if site.search_enabled %}
             <!-- Search -->
             <li class="nav-item">

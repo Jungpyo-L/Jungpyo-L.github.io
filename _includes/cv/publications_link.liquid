@@ -1,8 +1,6 @@
-{% comment %}
-  Link to the site publications page (papers.bib) instead of duplicating entries in cv.yml.
-{% endcomment %}
-
 <p class="ml-1 ml-md-4 mb-0">
-  Full list with BibTeX details, PDFs, and links on the
-  <a href="{{ '/publications/' | relative_url }}">publications</a> page.
+  <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Jungpyo Lee on Google Scholar</a>
+  {% if site.lab_url %}
+    &middot; <a href="{{ site.lab_url }}/publications/">RIL publications</a>
+  {% endif %}
 </p>

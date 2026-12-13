@@ -1,74 +1,39 @@
-/*****************************
- * About page: Short / Long / Speaker bio switcher
- *****************************/
-
-.bio-switcher {
+// About page
+.post .social .contact-icons {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-bottom: 1rem;
+  justify-content: center;
+  gap: 1.25rem;
+  font-size: 2rem;
 
-  button {
-    padding: 0.2rem 0.85rem;
-    border: 1px solid var(--global-divider-color);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--global-text-color-light);
-    font-size: 0.85rem;
-    cursor: pointer;
-    transition:
-      color 0.15s,
-      border-color 0.15s;
-
-    &:hover {
-      color: var(--global-theme-color);
-    }
-
-    &[aria-selected="true"] {
-      border-color: var(--global-theme-color);
-      color: var(--global-theme-color);
-      font-weight: 600;
-    }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 }
 
-.bio-panel[hidden] {
-  display: none;
-}
-
-.bio-speaker-note {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
-  color: var(--global-text-color-light);
-  font-size: 0.85rem;
-
-  button {
-    padding: 0.15rem 0.75rem;
-    border: 1px solid var(--global-divider-color);
-    border-radius: 4px;
-    background: transparent;
-    color: var(--global-text-color);
-    font-size: 0.85rem;
+.speaker-bio {
+  summary {
+    color: var(--global-theme-color);
+    font-weight: 500;
     cursor: pointer;
 
-    &:hover {
-      border-color: var(--global-theme-color);
-      color: var(--global-theme-color);
+    &:focus-visible {
+      outline: 2px solid currentColor;
     }
   }
-}
 
-.bio-speaker-text {
-  padding: 1rem 1.25rem;
-  border-left: 3px solid var(--global-theme-color);
-  background: var(--global-code-bg-color);
-  border-radius: 0 4px 4px 0;
+  p {
+    margin-bottom: 0.4rem;
+  }
 
-  p:last-child {
-    margin-bottom: 0;
+  button {
+    padding: 0.35rem 0.9rem;
+    font: inherit;
+    color: var(--global-theme-color);
+    border: 1px solid currentColor;
+    background: transparent;
+    border-radius: 0.35rem;
   }
 }

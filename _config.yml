@@ -6,10 +6,9 @@ title: Jungpyo Lee # the website title (if blank, full name will be used instead
 first_name: Jungpyo
 middle_name:
 last_name: Lee
-contact_note: >
-  Please reach out to me by email (jungpyolee at berkeley dot edu).
+contact_note: ""
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Jungpyo Lee — postdoctoral scholar at UC Berkeley working on robotic grasping and manipulation, tactile sensing, assistive wearable devices, and human-robot interaction.
+  Jungpyo Lee is an incoming assistant professor at Yonsei University and studies robotic manipulation, tactile sensing, and human augmentation.
 footer_text: ""
 keywords: Jungpyo Lee, robotics, grasping, manipulation, tactile sensing, suction cup, assistive robotics, human-robot interaction, UC Berkeley
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
@@ -17,6 +16,7 @@ icon: 🤖 # the emoji used as the favicon (alternatively, provide image name in
 
 url: https://jungpyolee.com # the base hostname & protocol for your site
 baseurl: # the subpath of your site, e.g. /blog/. Leave blank for root
+lab_url: # Set the public RIL URL without a trailing slash at launch.
 last_updated: false # set to true if you want to display last updated in the footer
 impressum_path: # set to path to include impressum link in the footer, use the same path as permalink in a page, helps to conform with EU GDPR
 back_to_top: true # set to false to disable the back to top button
@@ -51,8 +51,8 @@ external_services:
 # -----------------------------------------------------------------------------
 
 navbar_fixed: true
-footer_fixed: true
-search_enabled: true
+footer_fixed: false
+search_enabled: false
 socials_in_search: true
 posts_in_search: false # set true if you publish a blog
 search_exclude_collections: [books] # remove entries when you add your own books
@@ -68,7 +68,7 @@ max_width: 930px
 # see https://schema.org/docs/faq.html for more information
 serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: true # Include Schema.org in the HTML head
-og_image: https://jungpyolee.com/assets/img/prof_pic.jpg # The site-wide (default for all links) Open Graph preview image
+og_image: https://jungpyolee.com/assets/img/jungpyo-lee-portrait.webp
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification

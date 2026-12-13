@@ -3,7 +3,7 @@ layout: page
 title: projects
 permalink: /projects/
 description: Robotics and neural engineering research projects at UC Berkeley, Yonsei University, and KIST.
-nav: true
+nav: false
 nav_order: 3
 display_categories: [Robotics, Neural engineering]
 horizontal: false

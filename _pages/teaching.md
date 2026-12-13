@@ -3,7 +3,7 @@ layout: page
 permalink: /teaching/
 title: teaching & service
 description: Graduate Student Instructor (GSI) roles, mentoring, professional service, and community outreach.
-nav: true
+nav: false
 nav_order: 5
 ---
 
