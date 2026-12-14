@@ -1,12 +1,9 @@
 ---
-layout: cv
+layout: academic-cv
 permalink: /cv/
 title: CV
+description: Jungpyo Lee’s academic appointments, education, research experience, and selected honors in robotics and mechanical engineering.
 nav: true
 nav_order: 4
-cv_pdf: /assets/pdf/CV_Jungpyo.pdf # you can also use external links here
-cv_format: rendercv # options: rendercv, jsonresume
-# description: This is a description of the page. You can modify it in '_pages/cv.md'. You can also change or remove the top pdf download button.
-toc:
-  sidebar: left
+pdf_edition: October 2026
 ---

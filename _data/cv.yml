@@ -1,10 +1,8 @@
 cv:
   name: Jungpyo Lee
-  label: Postdoctoral Scholar
+  headline: Postdoctoral Scholar
   email: jungpyolee@berkeley.edu
-  location: Berkeley, CA
-  image: ""
-  # summary: A German-born theoretical physicist, widely ranked among the greatest and most influential scientists of all time
+  location: 2111A Etcheverry Hall, Berkeley, CA 94709, USA
 
   social_networks:
     # - network: X
@@ -12,22 +10,27 @@ cv:
     - network: GitHub
       username: Jungpyo-L
     - network: LinkedIn
-      username: Jungpyo Lee
-
-  address:
-    street: 2111A Etcheverry
-    city: Berkeley
-    region: California
-    postalCode: CA 94709
-    countryCode: US
+      username: jungpyo-lee-18b96bb7
 
   sections:
+    Academic Appointments:
+      - company: Yonsei University
+        position: Assistant Professor
+        date: Incoming
+        summary: School of Electrical and Electronic Engineering
+
+      - company: University of California, Berkeley
+        position: Postdoctoral Scholar
+        start_date: "2024-08"
+        end_date: present
+        summary: Department of Mechanical Engineering
+
     Education:
       - institution: University of California, Berkeley
         location: Berkeley, CA, USA
         # url: https://www.berkeley.edu/
         area: Mechanical Engineering
-        studyType: Ph.D.
+        degree: Ph.D.
         start_date: 2019
         end_date: 2024
         # score: ""
@@ -41,7 +44,7 @@ cv:
       - institution: Yonsei University
         location: Seoul, South Korea
         area: Mechanical Engineering
-        studyType: M.S.
+        degree: M.S.
         start_date: 2015
         end_date: 2017
         # Thesis: "Enhancement of functional connectivity in three-dimensional neuronal culture"
@@ -50,7 +53,7 @@ cv:
       - institution: Yonsei University
         location: Seoul, South Korea
         area: Mechanical Engineering
-        studyType: B.S.
+        degree: B.S.
         start_date: 2009
         end_date: 2015
 
@@ -98,36 +101,38 @@ cv:
     #       - "Awarded 'Climate Hero' award by Greenpeace for my efforts organizing the march."
     #       - "Men of the year 2014 by Time magazine"
 
+    # Mark selected awards with "web: selected" to include them on /cv/.
     Awards:
-      - title: Best Presentation
+      - name: Best Presentation
+        web: selected
         date: 2025
         awarder: 3rd Stanford x Berkeley Korean Researcher Academic Conference
 
-      - title: Fung Institute Capstone Technical Leadership Award
+      - name: Fung Institute Capstone Technical Leadership Award
+        web: selected
         date: 2024
         awarder: Fung Institute at UC Berkeley
         url: https://funginstitute.berkeley.edu/capstone-showcase-2024/
         summary: Awarded to the MEng capstone team that most effectively demonstrates MEng Leadership principles-- identifying an opportunity; generating a solution; including and convincing stakeholders of the proposed solution.
 
-      - title: Best Presentation
+      - name: Best Presentation
         date: 2024
         awarder: 2nd Stanford x Berkeley Korean Researcher Academic Conference
 
-      - title: Korean Government Scholarship for Graduate Study Overseas
+      - name: Korean Government Scholarship for Graduate Study Overseas
+        web: selected
         date: 2018
         awarder: Korean Government
         summary: Scholarship for 2019–2021
 
-      - title: Best Paper Award, Oral Session
+      - name: Best Paper Award, Oral Session
+        web: selected
         date: 2017
         awarder: 19th Korean MEMS Conference
 
-      - title: Best Paper Award
+      - name: Best Paper Award
         date: 2017
         awarder: School of Mechanical Engineering, Yonsei University
-
-    # Entries are not shown on the CV page; links to /publications/ (papers.bib) instead.
-    Publications: []
 
     # Skills:
     #   - name: Physics

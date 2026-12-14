@@ -38,6 +38,12 @@
   type="text/css"
   href="{{ site.third_party_libraries.google_fonts.url.fonts }}"
 >
+{% if page.name_ko %}
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500&amp;text={{ page.name_ko | url_encode }}&amp;display=swap"
+  >
+{% endif %}
 
 <!-- Code Syntax Highlighting -->
 <link

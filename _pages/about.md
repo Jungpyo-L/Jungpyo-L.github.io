@@ -2,9 +2,10 @@
 layout: about
 title: About
 permalink: /
+name_ko: 이정표
 subtitle: Incoming Assistant Professor, Yonsei University
+description: Jungpyo Lee (이정표) studies mechatronics, robotic manipulation, and human augmentation. He is starting the Robotics and Intelligence Lab at Yonsei University.
 profile:
-  align: right
   image: jungpyo-lee-portrait.webp
   image_circular: false
 selected_papers: false
@@ -15,18 +16,25 @@ latest_posts:
   enabled: false
 ---
 
-{% assign lab_name = "Robotics and Intelligence Lab (RIL)" %}
-I’m joining the School of Electrical and Electronic Engineering at Yonsei University, where I’m starting the {% if site.lab_url %}[{{ lab_name }}]({{ site.lab_url }}/){% else %}{{ lab_name }}{% endif %}. I study how robots use touch to handle objects and how wearable devices can help people grasp and manipulate them.
+I study how mechanical design, sensing, and control shape what robots can learn and do. My research spans mechatronics, robotic manipulation, and human augmentation.
 
-I began my research career working on neural interfaces at Yonsei and KIST. I earned my Ph.D. in Mechanical Engineering at UC Berkeley in 2024 and continued as a postdoctoral scholar in the [Embodied Dexterity Group](https://edg.berkeley.edu/).
+I began working on neural interfaces at Yonsei University and the Korea Institute of Science and Technology (KIST). At UC Berkeley, I developed tactile sensors and wearable robots. I earned my Ph.D. in Mechanical Engineering there in 2024 and continued as a postdoctoral scholar in the [Embodied Dexterity Group](https://edg.berkeley.edu/).
+
+{% assign lab_name = "Robotics and Intelligence Lab (RIL)" %}
+I’m returning to Yonsei to start the {% if site.lab_url %}[{{ lab_name }}]({{ site.lab_url }}/){% else %}{{ lab_name }}{% endif %} in the School of Electrical and Electronic Engineering. The lab opens on <time datetime="2027-03-01">March 1, 2027</time>.
 
 {% if site.lab_url %}
-For current projects and opportunities, visit [RIL Research]({{ site.lab_url }}/research/) or [Join the lab]({{ site.lab_url }}/join/).
+
+<p class="lab-links">
+  <a href="{{ site.lab_url }}/research/">RIL Research <span aria-hidden="true">↗</span></a>
+  <a href="{{ site.lab_url }}/join/">Join the lab <span aria-hidden="true">↗</span></a>
+</p>
+
 {% endif %}
 
-<details class="speaker-bio mb-4">
+<details class="speaker-bio">
   <summary>Speaker bio</summary>
-  <p class="mt-2">Jungpyo Lee is an incoming assistant professor in the School of Electrical and Electronic Engineering at Yonsei University. His research spans robotic manipulation, tactile sensing, and human augmentation. He received his Ph.D. in Mechanical Engineering from UC Berkeley in 2024 and continued there as a postdoctoral scholar in the Embodied Dexterity Group. He holds B.S. and M.S. degrees in Mechanical Engineering from Yonsei University.</p>
+  <p class="mt-2">Jungpyo Lee is an incoming assistant professor in the School of Electrical and Electronic Engineering at Yonsei University, where he is establishing the Robotics and Intelligence Lab. His research spans mechatronics, robotic manipulation, and human augmentation. He received his Ph.D. in Mechanical Engineering from UC Berkeley in 2024 and continued there as a postdoctoral scholar in the Embodied Dexterity Group. He holds B.S. and M.S. degrees in Mechanical Engineering from Yonsei University.</p>
   <button type="button" id="copy-bio" aria-live="polite">Copy bio</button>
 </details>
 

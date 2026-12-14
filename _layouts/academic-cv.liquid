@@ -1,0 +1,100 @@
+---
+layout: default
+---
+{% assign sections = site.data.cv.cv.sections %}
+{% assign links = site.data.socials %}
+<article class="post academic-cv">
+  <header>
+    <h1 class="post-title">Curriculum Vitae</h1>
+    {% if links.cv_pdf %}
+      <a class="cv-file" href="{{ links.cv_pdf | relative_url }}" target="_blank" rel="noopener noreferrer">
+        <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Full CV (PDF)
+        {% if page.pdf_edition -%}
+          <span>{{ page.pdf_edition }}</span>
+        {%- endif %}
+      </a>
+    {% endif %}
+  </header>
+
+  <nav id="publications" aria-label="Publications, teaching and service">
+    {% if links.scholar_userid %}
+      <a href="https://scholar.google.com/citations?user={{ links.scholar_userid }}">Google Scholar <span aria-hidden="true">↗</span></a>
+    {% endif %}
+    {% if site.lab_url %}
+      <a href="{{ site.lab_url }}/publications/">RIL Publications <span aria-hidden="true">↗</span></a>
+    {% endif %}
+    <a href="{{ '/teaching/' | relative_url }}">Teaching</a>
+    <a href="{{ '/service/' | relative_url }}">Service &amp; Mentoring</a>
+  </nav>
+
+  <section id="appointments">
+    <h2>Academic Appointments</h2>
+    <ul>
+      {% for role in sections['Academic Appointments'] %}
+        <li>
+          <span class="period">{% include cv/period.liquid entry=role %}</span>
+          <div>
+            <strong>{{ role.position }}</strong>, {{ role.company }}
+            <div class="detail">{{ role.summary }}</div>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <ul>
+      {% for degree in sections.Education %}
+        <li>
+          <span class="period">{{ degree.end_date }}</span>
+          <div>
+            <strong>{{ degree.degree }}</strong> in {{ degree.area }}, {{ degree.institution }}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section id="experience">
+    <h2>Research Experience</h2>
+    <ul>
+      {% for role in sections.Experience %}
+        <li>
+          <span class="period">{% include cv/period.liquid entry=role %}</span>
+          <div>
+            <strong>{{ role.company }}</strong>
+            <div class="detail">{{ role.position }}</div>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {% assign awards = sections.Awards | where: 'web', 'selected' %}
+  {% if awards.size > 0 %}
+    <section id="awards">
+      <h2>Selected Honors &amp; Awards</h2>
+      <ul>
+        {% for award in awards %}
+          <li>
+            <span class="period">{{ award.date }}</span>
+            <div>
+              <strong>
+                {% if award.url %}
+                  <a href="{{ award.url }}">
+                    {{- award.name }}
+                    <span aria-hidden="true">↗</span></a
+                  >
+                {% else %}
+                  {{ award.name }}
+                {% endif %}
+              </strong>
+              <div class="detail">{{ award.awarder }}</div>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+</article>

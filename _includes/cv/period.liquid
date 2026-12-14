@@ -1,0 +1,6 @@
+{%- if include.entry.date -%}
+  {{- include.entry.date -}}
+{%- else -%}
+  {{- include.entry.start_date | split: '-' | first -}}
+  –{{ include.entry.end_date | default: 'present' | split: '-' | first | capitalize }}
+{%- endif -%}
