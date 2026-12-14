@@ -1,38 +1,85 @@
-{% assign teachings = site.teachings | where_exp: 'item', 'item.example != true' %}
-{% if teachings.size > 0 %}
-  <div class="courses">
-    {% assign courses_by_year = teachings | sort: 'year' | reverse | group_by: 'year' %}
-
-    {% for year_group in courses_by_year %}
-      <h2 class="year">{{ year_group.name }}</h2>
-      <div class="course-list">
-        {% assign year_courses = year_group.items | sort: 'term' %}
-        {% for course in year_courses %}
-          <div class="course-item">
-            <h3 class="course-title">
-              <a href="{{ course.url | relative_url }}">{{ course.title }}</a>
-            </h3>
-
-            <div class="course-meta">
-              {% if course.term %}
-                <span class="course-term">{{ course.term }}</span>
-              {% endif %}
-
-              {% if course.instructor %}
-                <span class="course-instructor">{{ course.instructor }}</span>
-              {% endif %}
-            </div>
-
-            {% if course.description %}
-              <div class="course-description">
-                {{ course.description | markdownify }}
-              </div>
-            {% endif %}
+{% assign courses = site.teachings | where_exp: 'course', 'course.draft != true' | sort: 'code' %}
+{% for course in courses %}
+  {% assign terms = course.offerings | newest_offerings %}
+  {% assign latest = terms.first %}
+  {% assign anchor = course.code | slugify %}
+  <section class="course" id="{{ anchor }}" aria-labelledby="{{ anchor }}-title">
+    <div class="course-overview">
+      <header>
+        <div class="course-meta">
+          <strong>{{ course.code | escape }}</strong>
+          <span>{{ course.level | capitalize | escape }}</span>
+          <span>
+            {{- latest.semester }}
+            {{ latest.year -}}
+          </span>
+        </div>
+        <h2 id="{{ anchor }}-title">{{ course.title | escape }}</h2>
+        <dl class="course-facts">
+          <div>
+            <dt class="sr-only">Institution</dt>
+            <dd><i class="fa-solid fa-building-columns" aria-hidden="true"></i>{{ course.institution | escape }}</dd>
           </div>
+          <div>
+            <dt class="sr-only">Language</dt>
+            <dd><i class="fa-solid fa-globe" aria-hidden="true"></i>{{ course.language | escape }}</dd>
+          </div>
+          <div>
+            <dt class="sr-only">Contact hours</dt>
+            <dd><i class="fa-regular fa-clock" aria-hidden="true"></i>{{ course.contactHours | escape }}</dd>
+          </div>
+        </dl>
+      </header>
+      {% if course.media.src %}
+        {% assign media = course.media %}
+        {% assign type = media.src | split: '.' | last | downcase %}
+        <figure>
+          {% if type == 'mp4' or type == 'webm' %}
+            <video
+              controls
+              muted
+              playsinline
+              preload="metadata"
+              aria-label="{{ media.alt | escape }}"
+              {% if media.poster %}
+                poster="{{ media.poster | relative_url | escape }}"
+              {% endif %}
+              src="{{ media.src | relative_url | escape }}"
+            ></video>
+          {% else %}
+            <img src="{{ media.src | relative_url | escape }}" alt="{{ media.alt | escape }}" loading="lazy">
+          {% endif %}
+          {% if media.caption %}
+            <figcaption>{{ media.caption | escape }}</figcaption>
+          {% endif %}
+        </figure>
+      {% endif %}
+      {{ course.content | markdownify }}
+      {% include course_links.liquid code=course.code term=latest %}
+      {% if terms.size > 1 %}
+        <details>
+          <summary>Previous offerings ({{ terms.size | minus: 1 }})</summary>
+          <ul>
+            {% for term in terms offset: 1 %}
+              <li>
+                <span>
+                  {{- term.semester }}
+                  {{ term.year -}}
+                </span>
+                {% include course_links.liquid code=course.code term=term %}
+              </li>
+            {% endfor %}
+          </ul>
+        </details>
+      {% endif %}
+    </div>
+    <div class="course-topics">
+      <h3>Main Topics</h3>
+      <ol>
+        {% for topic in course.topics %}
+          <li>{{ topic | escape }}</li>
         {% endfor %}
-      </div>
-    {% endfor %}
-  </div>
-{% else %}
-  <p>No courses available yet.</p>
-{% endif %}
+      </ol>
+    </div>
+  </section>
+{% endfor %}

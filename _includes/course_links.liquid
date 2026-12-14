@@ -1,0 +1,17 @@
+{% assign website = include.term.courseUrl | strip %}
+{% assign syllabus = include.term.syllabusUrl | strip %}
+{% if website != '' or syllabus != '' %}
+  {% capture context %}for {{ include.code | escape }}, {{ include.term.semester }} {{ include.term.year }} (opens in a new tab){% endcapture %}
+  <div class="course-links">
+    {% if website != '' %}
+      <a href="{{ website | escape }}" target="_blank" rel="noopener">
+        Course Website <span aria-hidden="true">↗</span><span class="sr-only">{{ context }}</span>
+      </a>
+    {% endif %}
+    {% if syllabus != '' %}
+      <a href="{{ syllabus | escape }}" target="_blank" rel="noopener">
+        Syllabus (PDF) <span aria-hidden="true">↗</span><span class="sr-only">{{ context }}</span>
+      </a>
+    {% endif %}
+  </div>
+{% endif %}
