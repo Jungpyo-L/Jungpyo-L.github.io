@@ -8,9 +8,9 @@ middle_name:
 last_name: Lee
 contact_note: ""
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Jungpyo Lee is an incoming assistant professor at Yonsei University and studies robotic manipulation, tactile sensing, and human augmentation.
+  Jungpyo Lee, incoming assistant professor at Yonsei University, studies robotics and physical AI with a focus on manipulation, tactile sensing, and human augmentation.
 footer_text: ""
-keywords: Jungpyo Lee, robotics, grasping, manipulation, tactile sensing, suction cup, assistive robotics, human-robot interaction, UC Berkeley
+keywords: Jungpyo Lee, 이정표, Yonsei University, robotics, physical AI, 피지컬 AI, mechatronics, grasping, manipulation, tactile sensing, suction cup, assistive robotics, human-robot interaction, UC Berkeley
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: 🤖 # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
